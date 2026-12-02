@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "repository": "skellyruno/skell-scratch-vst",
+  "quick4_commit": "e805e0724ac71ddf58d048eaf4817a8f5660dc99",
+  "inspected_commit": "f1bb30ed71390c333f9ebbd7fb275720fa7908d2",
+  "inspected_cmake_blob": "1ea9123f4dc17063e3a10eb2052c0202c0b69440",
+  "mode": "adapter-needed",
+  "profile": null,
+  "target": null,
+  "option": null,
+  "juce_tag": "8.0.12",
+  "verification": "preflight-only; native renderer and exact-revision checks required"
+}
