@@ -4,7 +4,7 @@ JUCE 8/C++17 Windows VST3 scratch-speed effect, with an original vector UI, live
 
 ## Windows VST3 preview status
 
-The release workflow produces **Windows x64 VST3 only**; it does not build a Standalone executable. The Actions preview artifact is held as `PREVIEW_ONLY` and is publicly accessible while this repository remains public and includes the flat VST3 bundle, actual JUCE editor preview captures, strict module metadata verification, source/build provenance, and SHA-256 checksums. The workflow runs the real processor/editor CTest suite and pluginval strictness level 5 before uploading.
+The release workflow produces **Windows x64 VST3 only**; it does not build a Standalone executable. The workflow checks out and verifies the exact source commit, then stages a `PREVIEW_ONLY` bundle with actual JUCE editor captures, strict module metadata, source/build provenance, and SHA-256 checksums. It runs the real processor/editor CTest suite and pluginval at strictness level 5. New preview ZIPs are uploaded only from private repositories; a public repository still runs validation without uploading a binary.
 
 This preview is not a commercial release. FL Studio scan/load and session recall, real-audio A/B, target-hardware CPU/latency, support contacts, licensing/attribution approval, and signed installer/update/rollback verification remain outstanding.
 
@@ -135,7 +135,7 @@ cmake --build build --config Release --parallel 2
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-On non-Windows generators, omit `-A x64`. Supply `-DJUCE_PATH=/path/to/JUCE` if JUCE is already checked out. GitHub Actions > **Build ScratchPad Windows** builds both the VST3 and Standalone app and stages them in one artifact.
+On non-Windows generators, omit `-A x64`. Supply `-DJUCE_PATH=/path/to/JUCE` if JUCE is already checked out. GitHub Actions > **Build ScratchPad Windows VST3** builds and stages the Windows x64 VST3 bundle.
 
 ## Curve controls
 
